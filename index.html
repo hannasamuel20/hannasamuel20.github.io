@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanna Samuel Tadesse</title>
+<meta name="description" content="Hanna Samuel Tadesse: AI/ML researcher and software engineer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f6f3;
+    --surface: #ffffff;
+    --text: #15161a;
+    --muted: #63666e;
+    --rule: #e2e2dc;
+    /* Monochrome on purpose: the typography carries the personality. */
+    --accent: #15161a;
+    --accent-2: #15161a;
+    --sans: "Syne", system-ui, sans-serif;
+    --neon: #7dff5e;  /* the one accent: used sparingly */
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.6; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+
+  /* ---------- Tabs (Projects / About me) ---------- */
+  .tabs-wrap { position: sticky; top: 14px; z-index: 6; height: 0; display: flex; justify-content: center; align-items: flex-start; pointer-events: none; }
+  .tabs {
+    pointer-events: auto; display: inline-flex; gap: 4px; padding: 5px; margin-top: 14px; border-radius: 999px;
+    background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(10px); border: 1.5px solid var(--text);
+  }
+  .tabs button {
+    all: unset; cursor: pointer; font: 700 15px var(--sans); padding: 8px 20px; border-radius: 999px;
+    transition: background-color .2s, color .2s;
+  }
+  .tabs button:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
+  .tabs button[aria-selected="true"] { background: var(--neon); color: var(--text); }
+  .tabs button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .tabpanel:not([hidden]) { animation: panel-in .35s ease; }
+  .tabpanel { scroll-margin-top: 70px; }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* Neon highlighter swipe behind key words; drawn once the greeting has finished sampling */
+  mark.hl {
+    color: inherit; padding: 0 .08em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    background: linear-gradient(var(--neon), var(--neon)) no-repeat 0 90% / 0% .5em;
+    transition: background-size .8s cubic-bezier(.2,.7,.2,1);
+  }
+  mark.hl + mark.hl, mark.hl.second { transition-delay: .3s; }
+  .hl-on mark.hl { background-size: 100% .5em; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    display: grid; grid-template-columns: 1fr 330px; gap: 56px; align-items: center;
+    padding-top: clamp(96px, 14vh, 140px); padding-bottom: 56px; border-bottom: 1px solid var(--rule);
+  }
+  .hero-main { min-width: 0; }
+  #field { display: block; width: 100%; height: 160px; touch-action: pan-y; }
+  .lede { margin: 20px 0 0; font-size: 22px; line-height: 1.45; max-width: 32em; }
+  /* "Right now" card: black, rounded, slightly tilted like a sticker; straightens on hover */
+  .now {
+    background: var(--text); color: var(--bg); border-radius: 28px; padding: 26px 26px 24px;
+    transform: rotate(2deg); transition: transform .35s cubic-bezier(.2,.7,.2,1);
+    box-shadow: 0 22px 44px -22px rgba(0, 0, 0, .45);
+  }
+  .now:hover { transform: rotate(0deg) scale(1.02); }
+  .now :focus-visible { outline-color: var(--bg); }
+  .now-top {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 20px;
+    font-family: var(--sans); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #9c9ea5;
+  }
+  .pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 10px var(--neon); }
+  .pulse::after {
+    content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid var(--neon);
+    animation: pulse 2.4s ease-out infinite;
+  }
+  @keyframes pulse { from { transform: scale(.5); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+  .now-list { list-style: none; margin: 0; padding: 0; }
+  .now-list li { padding: 14px 0; border-top: 1px solid #2c2d33; line-height: 1.3; }
+  .now-list li:first-child { border-top: 0; padding-top: 0; }
+  .now-list b { display: block; font-size: 20px; font-weight: 800; color: var(--bg); }
+  .now-list .org { display: block; margin-top: 3px; font-size: 15px; font-weight: 500; color: #d9dad6; }
+  .now-list .at { color: #85878e; font-weight: 700; }
+  .now-list .when { display: block; margin-top: 3px; font-size: 12px; color: #9c9ea5; letter-spacing: .02em; }
+  .now-top .where { margin-left: auto; letter-spacing: .06em; }
+  .now-list .lbl { display: block; margin-bottom: 5px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #9c9ea5; }
+  .now-list .pin { width: 15px; height: 15px; fill: currentColor; vertical-align: -1px; margin-right: 6px; }
+  .now-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .now-links a {
+    font-size: 13px; font-weight: 600; text-decoration: none; border: 1.5px solid var(--bg); border-radius: 999px;
+    padding: 6px 12px; white-space: nowrap; transition: background-color .2s, color .2s;
+  }
+  .now-links a:hover { background: var(--bg); color: var(--text); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 100px; }
+    .lede { font-size: 19px; }
+    .now, .now:hover { transform: none; }
+  }
+
+  section { padding: 56px 0 8px; scroll-margin-top: 56px; }
+  h2 { font-size: 32px; font-weight: 800; margin: 0 0 28px; letter-spacing: -0.01em; }
+
+  .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+  /* Descriptive tags: quiet gray labels */
+  .tag { font-family: var(--sans); font-size: 11.5px; color: var(--muted); border: 1px solid var(--rule); padding: 2px 8px; border-radius: 4px; text-decoration: none; }
+  /* Link tags (code, demo, write-up): bold black pills that fill in on hover */
+  a.tag {
+    font-size: 12.5px; font-weight: 700; color: var(--text); border: 1.5px solid var(--text);
+    padding: 3px 12px; border-radius: 999px; transition: background-color .2s, color .2s;
+  }
+  a.tag:hover, a.tag:focus-visible { background: var(--text); color: var(--bg); }
+  a.tag + span.tag { margin-left: 8px; }
+  /* A link pill whose URL isn't ready yet: same shape, grayed out, not clickable */
+  .tag.link-soon { font-size: 12.5px; font-weight: 700; color: #a3a5ab; border: 1.5px dashed #c9cac4; padding: 3px 12px; border-radius: 999px; cursor: default; }
+  .tag.link-soon + span.tag { margin-left: 8px; }
+  .stat { font-family: var(--sans); font-size: 24px; color: var(--accent-2); font-weight: 800; margin: 10px 0 0; }
+  .stat small { font-size: 12px; color: var(--muted); font-weight: 400; margin-left: 6px; }
+
+  /* ---------- Work: big rows (role + org + impact first; dates are secondary) ---------- */
+  .jobs { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--text); }
+  .jobs > li { border-bottom: 2px solid var(--text); }
+  .job-head {
+    all: unset; box-sizing: border-box; width: 100%; cursor: pointer;
+    display: grid; grid-template-columns: 1fr auto 32px; gap: 24px; align-items: center;
+    padding: 22px 16px; transition: background-color .2s, color .2s, padding .25s;
+  }
+  .job-head:hover, .jobs li.open .job-head { background: var(--text); color: var(--bg); padding-left: 28px; }
+  .job-head:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .job-title { display: block; font-size: 24px; font-weight: 800; line-height: 1.15; }
+  .job-org { display: block; font-size: 16px; font-weight: 600; margin-top: 4px; }
+  .job-impact { display: block; font-size: 15px; margin-top: 6px; opacity: .72; }
+  .job-when { font-family: var(--sans); font-size: 12.5px; opacity: .7; white-space: nowrap; text-align: right; }
+  .job-plus { font-size: 28px; line-height: 1; text-align: center; transition: transform .25s; }
+  .jobs li.open .job-plus { transform: rotate(45deg); }
+  .job-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+  .jobs li.open .job-body { grid-template-rows: 1fr; }
+  .job-body > div { overflow: hidden; }
+  .job-inner { padding: 20px 72px 26px 28px; }
+  .job-inner p { margin: 0; max-width: 44em; }
+  .job-inner ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 15.5px; max-width: 44em; }
+  @media (max-width: 640px) {
+    .job-head { grid-template-columns: 1fr 28px; gap: 6px 12px; padding: 18px 8px; }
+    .job-head:hover, .jobs li.open .job-head { padding-left: 14px; }
+    .job-title { font-size: 20px; }
+    .job-when { grid-column: 1; grid-row: 2; text-align: left; }
+    .job-plus { grid-column: 2; grid-row: 1 / span 2; }
+    .job-inner { padding: 16px 8px 22px; }
+  }
+
+  /* Static rows (Leadership): same structure, lighter rules, no expand/invert */
+  .jobs-static { border-top-width: 1px; }
+  .jobs-static > li { border-bottom-width: 1px; }
+  .jobs-static .job-head { cursor: default; grid-template-columns: 1fr auto; padding: 18px 16px; }
+  .jobs-static .job-head:hover { background: none; color: inherit; padding-left: 16px; }
+  .jobs-static .job-title { font-size: 20px; }
+  .jobs-static .job-head:has(.org-logo) { grid-template-columns: 56px 1fr auto; gap: 20px; }
+  .org-logo { display: block; width: 56px; height: 56px; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: #fff; }
+  .org-logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 640px) {
+    .jobs-static .job-head, .jobs-static .job-head:hover { grid-template-columns: 1fr; padding: 16px 8px; }
+    .jobs-static .job-head:has(.org-logo) { grid-template-columns: 44px 1fr; gap: 4px 14px; align-items: start; }
+    .jobs-static .job-head:has(.org-logo) .org-logo { grid-row: 1 / span 2; width: 44px; height: 44px; border-radius: 10px; }
+    .jobs-static .job-head:has(.org-logo) .job-when { grid-column: 2; grid-row: 2; }
+  }
+
+  /* ---------- About me: sticky section rail ---------- */
+  .about-layout { display: grid; grid-template-columns: 140px 1fr; gap: 48px; align-items: start; }
+  .about-content { min-width: 0; }
+  .about-content section { scroll-margin-top: 80px; }
+  .toc { position: sticky; top: 110px; margin-top: 64px; padding-left: 16px; border-left: 1.5px solid var(--rule); }
+  .toc ol { list-style: none; margin: 0; padding: 0; }
+  .toc a {
+    display: block; padding: 7px 0; font-size: 13px; font-weight: 600; line-height: 1.3;
+    color: var(--muted); text-decoration: none; transition: color .2s;
+  }
+  .toc a:hover { color: var(--text); }
+  .toc a[aria-current="true"] { color: var(--text); font-weight: 800; }
+  .toc-marker {
+    position: absolute; left: -2.5px; top: 0; width: 3.5px; height: 0; border-radius: 2px; background: var(--text);
+    transition: transform .35s cubic-bezier(.2,.7,.2,1), height .35s cubic-bezier(.2,.7,.2,1);
+  }
+  @media (max-width: 900px) { .about-layout { grid-template-columns: 1fr; gap: 0; } .toc { display: none; } }
+
+  /* ---------- Projects ---------- */
+  .project-group { margin-bottom: 48px; }
+  .project-group:last-of-type { margin-bottom: 0; }
+  .project-group:not(:has(.project)) { display: none; }
+  .group-title {
+    display: flex; align-items: center; gap: 10px; margin: 0 0 18px;
+    font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+  }
+  .group-title .count { font-weight: 500; letter-spacing: 0; }
+  .group-title .count::before { content: "("; } .group-title .count::after { content: ")"; }
+  .group-title .count:empty { display: none; }
+
+  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  @media (max-width: 760px) { .projects { grid-template-columns: 1fr; } }
+  .project { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; transition: border-color .2s, transform .2s; }
+  .project:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .project figure { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; background: #efefec; border-bottom: 1px solid var(--rule); }
+  .project picture { display: block; width: 100%; height: 100%; }
+  .project img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .project:hover img { transform: scale(1.03); }
+  .project .content { padding: 18px 22px 22px; }
+  .project h3 { font-size: 20px; font-weight: 700; margin: 0 0 2px; }
+  .project .org { color: var(--muted); font-size: 15px; margin-bottom: 10px; }
+  .project p { margin: 0; font-size: 15.5px; }
+  /* ---------- Background ---------- */
+  .rows { border-top: 1px solid var(--rule); }
+  .row { display: grid; grid-template-columns: 170px 1fr; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .row .k { font-family: var(--sans); font-size: 13px; color: var(--muted); padding-top: 2px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; gap: 2px; } }
+
+  .row .sub { display: block; margin-top: 4px; color: var(--muted); font-size: 15px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span { font-size: 14px; font-weight: 600; border: 1.5px solid var(--text); border-radius: 999px; padding: 3px 12px; }
+
+  footer { padding: 64px 0 48px; font-family: var(--sans); font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  /* ---------- Custom cursor (mouse only) ---------- */
+  /* White + difference blend: reads as black on the light page and white over the black card */
+  #cursor { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; opacity: 0; transition: opacity .2s; mix-blend-mode: difference; }
+  #cursor.on { opacity: 1; }
+  #cursor .ring {
+    width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%;
+    background: #fff; border: 1.5px solid transparent; transform: scale(.25);
+    transition: transform .25s cubic-bezier(.2,.7,.2,1), background-color .25s, border-color .25s;
+  }
+  #cursor.big .ring { transform: scale(1); background: rgba(255, 255, 255, .12); border-color: #fff; }
+  #cursor.down .ring { transform: scale(.2); }
+  #cursor.big.down .ring { transform: scale(.85); }
+  html.has-cursor, html.has-cursor * { cursor: none !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .project, .project:hover, .project img, .project:hover img { transition: none; transform: none; }
+    .now, .job-head, .job-body, .job-plus, .tabs button, mark.hl { transition: none; }
+    .tabpanel:not([hidden]) { animation: none; }
+    .toc-marker, .toc a, a.tag { transition: none; }
+    .pulse::after { animation: none; opacity: 0; }
+  }
+</style>
+<script>
+  // ---- Analytics: GoatCounter (privacy-friendly, no cookies) ----
+  // Put your site code here: the "xxx" part of xxx.goatcounter.com. Empty = analytics off.
+  // Visits from localhost are never counted. To stop counting your own visits in a browser,
+  // open the live site with #toggle-goatcounter at the end of the URL once.
+  const GOATCOUNTER_CODE = 'hannasam';
+  if (GOATCOUNTER_CODE) {
+    const gc = document.createElement('script');
+    gc.async = true;
+    gc.src = 'https://gc.zgo.at/count.js';
+    gc.dataset.goatcounter = `https://${GOATCOUNTER_CODE}.goatcounter.com/count`;
+    document.head.appendChild(gc);
+  }
+</script>
+</head>
+<body>
+
+<div class="tabs-wrap">
+  <div class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" data-goatcounter-click="tab-projects" id="tab-projects" aria-controls="panel-projects" aria-selected="true">Projects</button>
+    <button role="tab" data-goatcounter-click="tab-about" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1">About me</button>
+  </div>
+</div>
+
+<header class="wrap hero" id="hero">
+  <div class="hero-main">
+    <h1 class="sr-only">Hi, I'm Hanna Samuel Tadesse</h1>
+    <canvas id="field" aria-hidden="true"></canvas>
+    <p class="lede">AI/ML researcher and software engineer. I build <mark class="hl">computer vision</mark> models and <mark class="hl second">agentic systems</mark>, and before research I shipped web and mobile apps end to end.</p>
+  </div>
+  <aside class="now" aria-label="Quick facts">
+    <div class="now-top"><span class="pulse" aria-hidden="true"></span>Right now<span class="where">Cambridge, MA</span></div>
+    <ul class="now-list">
+      <li><span class="lbl">Studying</span><b>MS in AI</b><span class="org"><span class="at">@</span> Boston University</span></li>
+      <li><span class="lbl">Recently</span><b>Research Intern</b><span class="org"><span class="at">@</span> Harvard Medical School</span></li>
+    </ul>
+    <div class="now-links"><a href="https://www.linkedin.com/in/hanna-samuel-tadesse-4613901ba/" target="_blank" rel="noopener" data-goatcounter-click="click-linkedin">LinkedIn ↗</a><a href="https://github.com/hannasamuel20" target="_blank" rel="noopener" data-goatcounter-click="click-github">GitHub ↗</a><a href="https://drive.google.com/file/d/1D1yfBY1KA9XHJHDGPKX6IxoC6koOfIf1/view?usp=sharing" target="_blank" rel="noopener" data-goatcounter-click="click-cv">CV ↗</a></div>
+  </aside>
+</header>
+
+<main class="wrap">
+
+  <div class="tabpanel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects">
+    <!-- ===================== Projects ===================== -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <!--
+        To add a project: copy a whole <article class="project">...</article> block into the
+        Ongoing, AI/ML or Websites grid below. Put its image in assets/projects/ (16:10 works best)
+        and update the img src/alt. Drop the "stat" line if there's no headline number yet.
+        A group with no projects hides itself automatically.
+      -->
+
+      <div class="project-group" id="ongoing">
+        <h3 class="group-title"><span class="pulse" aria-hidden="true"></span>Ongoing <span class="count"></span></h3>
+        <div class="projects">
+          <article class="project">
+            <!-- Animated WebP; visitors who ask for reduced motion get the still frame -->
+            <figure><picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/projects/frank-still.png">
+              <img src="assets/projects/frank.webp" alt="Animation the agent generated: blood flowing through the right side of a see-through 3D heart, step by step" loading="lazy" width="800" height="500">
+            </picture></figure>
+            <div class="content">
+              <h3>Frank</h3>
+              <div class="org">Agentic 3D anatomy tutor · LLM tool use</div>
+              <p>An LLM agent plans and builds study sessions on a 3D heart (demos, animations, experiments and quizzes) and adapts to wrong answers. Harness code checks every fact against the atlas, the student's notes or the model. Students can talk to it, clicking parts of the heart and asking about "this" or "that", and a skills library saves the agent's animation code as modules it reuses in later animations.</p>
+              <div class="tags"><a class="tag" href="https://github.com/Saniiyaa59/lumen-anatomy" target="_blank" rel="noopener" data-goatcounter-click="project-frank-code">code ↗</a><span class="tag">LLM agents</span><span class="tag">tool use</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Three.js</span></div>
+            </div>
+          </article>
+          <article class="project">
+            <figure><img src="assets/projects/face-restoration.webp" alt="Positive and negative text prompts above five versions of one face: a blurry input, the real photo, the restoration without text, which invents eyeglasses, the restoration with the correct prompt, which leaves them off, and with the prompts swapped, which brings them back." loading="lazy" width="800" height="500"></figure>
+            <div class="content">
+              <h3>Text-Guided Face Restoration</h3>
+              <div class="org">One-step diffusion · FiLM text conditioning</div>
+              <p>Steers a frozen one-step diffusion face-restoration model with text: CLIP-encoded attribute prompts drive FiLM scale-and-shift layers in each UNet transformer block. Sparse autoencoders on the conditioned features show it acts as a continuous corrective signal, not as separate attribute directions.</p>
+              <div class="tags"><!-- TODO: swap for <a class="tag" href="REPO" target="_blank" rel="noopener" data-goatcounter-click="project-face-restoration-code">code ↗</a> --><span class="tag link-soon" title="Code link coming soon">code ↗</span><span class="tag">diffusion</span><span class="tag">CLIP</span><span class="tag">FiLM</span><span class="tag">sparse autoencoders</span><span class="tag">PCA</span><span class="tag">interpretability</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="project-group" id="ai-ml">
+        <h3 class="group-title">AI/ML <span class="count"></span></h3>
+        <div class="projects">
+          <article class="project">
+            <figure><img src="assets/projects/aaa-generation.webp" alt="Five 3D abdominal aortic aneurysm trees from real patients above five generated by the model, each a grey vessel with its branch arteries, the wall shaded orange to dark red where the clot inside the sac is thicker, from 0 to 20 mm." loading="lazy" width="800" height="500"></figure>
+            <div class="content">
+              <h3>Synthetic 3D Aortic Aneurysms</h3>
+              <div class="org">Two-stage diffusion · 3D vascular geometry</div>
+              <p>Generates synthetic abdominal aortic aneurysms with their branch arteries and the clot that builds up inside the sac, to grow the small datasets used to study rupture risk. One diffusion model draws the vessel tree's centerline, then a single U-Net draws the wall of all seven segments, conditioned on enough of the tree to keep them consistent but too little to copy a patient. Against the HUG-VAS baseline it gets higher coverage and recall with 2 denoisers instead of 14.</p>
+              <div class="stat">55×<small>fewer parameters vs HUG-VAS</small></div>
+              <div class="tags"><!-- TODO: swap for <a class="tag" href="REPO" target="_blank" rel="noopener" data-goatcounter-click="project-aaa-generation-code">code ↗</a> --><span class="tag link-soon" title="Code link coming soon">code ↗</span><span class="tag">diffusion</span><span class="tag">DDPM</span><span class="tag">DDIM</span><span class="tag">U-Net</span><span class="tag">FiLM</span><span class="tag">B-splines</span><span class="tag">medical imaging</span></div>
+            </div>
+          </article>
+          <article class="project">
+            <figure><img src="assets/projects/bpl-rag.webp" alt="The archive search answering “What was the Great Fire of Boston in 1872?” with a cited summary and a panoramic photograph of the ruins" loading="lazy" width="800" height="500"></figure>
+            <div class="content">
+              <h3>Boston Public Library RAG</h3>
+              <div class="org">470,000+ records · cited answers</div>
+              <p>Natural-language search with hybrid retrieval (pgvector + BM25) and a Neo4j knowledge graph, served through Streamlit.</p>
+              <div class="stat">14.8×<small>Hit@10, 0.029 → 0.429</small></div>
+              <div class="tags"><!-- TODO: swap for <a class="tag" href="REPO" target="_blank" rel="noopener" data-goatcounter-click="project-boston-public-library-rag-code">code ↗</a> --><span class="tag link-soon" title="Code link coming soon">code ↗</span><a class="tag" href="https://drive.google.com/file/d/1cUifsCnzfSN7jDg-fBpNbk2bTShOnMTe/view?usp=sharing" target="_blank" rel="noopener" data-goatcounter-click="project-boston-public-library-rag-demo">demo ↗</a><a class="tag" href="https://docs.google.com/presentation/d/1l9JzIcmSbRi2BlInfC5sqKM0XVIPkShgMHDuVy0z-7E/preview" target="_blank" rel="noopener" data-goatcounter-click="project-boston-public-library-rag-poster">poster ↗</a><span class="tag">GraphRAG</span><span class="tag">pgvector</span><span class="tag">BM25</span><span class="tag">Neo4j</span><span class="tag">BGE-M3</span><span class="tag">GPT-4o</span><span class="tag">Streamlit</span><span class="tag">Hugging Face Spaces</span></div>
+            </div>
+          </article>
+          <article class="project">
+            <figure><img src="assets/projects/llm-probes.svg" alt="Heatmap of per-token attention with a flagged unfaithful span" loading="lazy" width="800" height="500"></figure>
+            <div class="content">
+              <h3>LLM Faithfulness Probes</h3>
+              <div class="org">Hallucination detection · LLaMA-2-7B-Chat</div>
+              <p>BiLSTM and 1D-CNN probes over per-token attention sequences to detect hallucinations in summarization, evaluated on AggreFact.</p>
+              <div class="stat">0.885<small>AUROC, +5.2 vs Lookback Lens</small></div>
+              <div class="tags"><!-- TODO: swap for <a class="tag" href="REPO" target="_blank" rel="noopener" data-goatcounter-click="project-llm-faithfulness-probes-code">code ↗</a> --><span class="tag link-soon" title="Code link coming soon">code ↗</span><a class="tag" href="https://drive.google.com/file/d/1abhyWJIEcdcDO9TJh1bek1pGFkAYA9f0/view?usp=sharing" target="_blank" rel="noopener" data-goatcounter-click="project-llm-faithfulness-probes-writeup">write-up ↗</a><span class="tag">hallucination detection</span><span class="tag">LLaMA-2</span><span class="tag">BiLSTM</span><span class="tag">1D-CNN</span><span class="tag">interpretability</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="project-group" id="mobile">
+        <h3 class="group-title">Mobile &amp; AR <span class="count"></span></h3>
+        <div class="projects">
+          <article class="project">
+            <figure><img src="assets/projects/ar-navigation.webp" alt="Four steps from the demo in a shopping mall: scanning a QR code with the app, picking a store from a list, blue AR arrows on the floor in the phone's camera view, and a red pin at the destination store" loading="lazy" width="800" height="500"></figure>
+            <div class="content">
+              <h3>Augmented Indoor Navigation</h3>
+              <div class="org">Undergraduate thesis · AR mobile app</div>
+              <p>A mobile app that guides people to the store they want inside a shopping mall, with augmented-reality directions over the phone's camera view. Designed and built with Unity and ARCore.</p>
+              <div class="tags"><a class="tag" href="https://drive.google.com/file/d/1YzgBPwm9It8BcRU08YCt-5NyXg78_uxc/view?usp=sharing" target="_blank" rel="noopener" data-goatcounter-click="project-ar-navigation-demo">demo ↗</a><span class="tag">Unity</span><span class="tag">ARCore</span><span class="tag">C#</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="project-group" id="websites">
+        <h3 class="group-title">Websites <span class="count"></span></h3>
+        <div class="projects">
+          <article class="project">
+            <figure><img src="assets/projects/akraabi.webp" alt="Akraabi website on a laptop and a phone: the name, its pronunciation, and portraits of coffee farmers holding baskets of coffee cherries" loading="lazy" width="800" height="500"></figure>
+            <div class="content">
+              <h3>Akraabi</h3>
+              <div class="org">Coffee marketplace · designed and built</div>
+              <p>A responsive site for a platform that links coffee producers in Ethiopia directly with roasters and traders worldwide, built around portraits of the farmers.</p>
+              <div class="tags"><a class="tag" href="https://drive.google.com/file/d/1jhA7x5DuWrB-I0oAfgdmry18DrKbw9Lu/view?usp=sharing" target="_blank" rel="noopener" data-goatcounter-click="project-akraabi-demo">demo ↗</a><span class="tag">Figma</span><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Tailwind CSS</span></div>
+            </div>
+          </article>
+          <article class="project">
+            <figure><img src="assets/projects/lucid-pictures.webp" alt="Lucid Pictures website on a laptop and a phone, showing its services and a tabbed Work Methodology section" loading="lazy" width="800" height="500"></figure>
+            <div class="content">
+              <h3>Lucid Pictures</h3>
+              <div class="org">Film production studio · designed and built</div>
+              <p>A responsive site for a production company: its services, from events to commercials, and a tabbed walkthrough of its process from pre-production to post.</p>
+              <div class="tags"><a class="tag" href="https://www.lucidpicturesplc.com/" target="_blank" rel="noopener" data-goatcounter-click="project-lucid-pictures-site">site ↗</a><span class="tag">Figma</span><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Tailwind CSS</span></div>
+            </div>
+          </article>
+          <article class="project">
+            <figure><img src="assets/projects/alphabet-trading.webp" alt="Alphabet Trading PLC website on a laptop and a phone, with coffee cherries, a We Provide You With section and Our Ethical Approach" loading="lazy" width="800" height="500"></figure>
+            <div class="content">
+              <h3>Alphabet Trading PLC</h3>
+              <div class="org">Coffee exporter · designed and built</div>
+              <p>A responsive site for an Ethiopian coffee exporter that tells its sourcing story, what it offers buyers, and its approach to sustainability.</p>
+              <div class="tags"><a class="tag" href="https://www.alphabettrading.com/" target="_blank" rel="noopener" data-goatcounter-click="project-alphabet-trading-site">site ↗</a><span class="tag">Figma</span><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Tailwind CSS</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="tabpanel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden>
+    <div class="about-layout">
+      <nav class="toc" aria-label="About me sections">
+        <ol>
+          <li><a href="#work">Experience</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#leadership">Leadership</a></li>
+        </ol>
+        <span class="toc-marker" aria-hidden="true"></span>
+      </nav>
+      <div class="about-content">
+        <!-- ===================== Work ===================== -->
+        <section id="work">
+          <h2>Work</h2>
+          <ol class="jobs">
+            <li class="open">
+              <button class="job-head" aria-expanded="true" aria-controls="job0">
+                <span><span class="job-title">Research Intern, AI/ML</span><span class="job-org">Harvard Medical School · Brigham and Women's Hospital</span><span class="job-impact">Latent diffusion model that generates realistic 3D aortic aneurysm geometries</span></span>
+                <span class="job-when">May – Aug 2026</span>
+                <span class="job-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="job-body" id="job0"><div><div class="job-inner">
+                  <p>Built a latent diffusion model over a VAE latent space with B-spline shape parameterization to synthesize 3D aortic aneurysm geometries for downstream ML and CFD simulation.</p>
+                  <ul><li>Trained on 110 patient cases; five-fold cross-validated similarity, diversity, and coverage comparable to real-vs-real references.</li></ul>
+                  <div class="tags"><span class="tag">diffusion</span><span class="tag">VAE</span><span class="tag">3D shape</span><span class="tag">PyTorch</span></div>
+              </div></div></div>
+            </li>
+            <li>
+              <button class="job-head" aria-expanded="false" aria-controls="job1">
+                <span><span class="job-title">Research Assistant, AI/ML</span><span class="job-org">Boston University</span><span class="job-impact">Vision transformers for child-view tactile perception · coauthored ICDL 2026 paper</span></span>
+                <span class="job-when">Jan – Apr 2026</span>
+                <span class="job-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="job-body" id="job1"><div><div class="job-inner">
+                  <p>Trained and evaluated ViT-B/16 encoders on object counting and quantity comparison for a study of child-view tactile perception.</p>
+                  <ul><li>Coauthor, “Making Sense of Touch from the Child's View for Contrastive Learning,” IEEE ICDL 2026.</li></ul>
+                  <div class="tags"><span class="tag">ViT</span><span class="tag">contrastive learning</span></div>
+              </div></div></div>
+            </li>
+            <li>
+              <button class="job-head" aria-expanded="false" aria-controls="job2">
+                <span><span class="job-title">AI Developer</span><span class="job-org">Addis Ababa University</span><span class="job-impact">Drought forecasting model deployed nationally by Ethiopia's Disaster Risk Management Commission</span></span>
+                <span class="job-when">Mar – Aug 2025</span>
+                <span class="job-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="job-body" id="job2"><div><div class="job-inner">
+                  <p>Built a model on 25 years of satellite-derived SPEI time-series data that predicts moderate, severe, and no-drought classes 12 months ahead.</p>
+                  <div class="tags"><span class="tag">time series</span><span class="tag">deployed</span></div>
+              </div></div></div>
+            </li>
+            <li>
+              <button class="job-head" aria-expanded="false" aria-controls="job3">
+                <span><span class="job-title">Software Engineer</span><span class="job-org">Alphabet Trading PLC</span><span class="job-impact">Owned 5 products end to end; cut paper-based processes by 90%</span></span>
+                <span class="job-when">Apr 2023 – Oct 2024</span>
+                <span class="job-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="job-body" id="job3"><div><div class="job-inner">
+                  <p>Owned three customer-facing websites and two internal tools end to end, from stakeholder requirements through implementation, code review, testing, CI/CD deployment, and maintenance.</p>
+                  <ul><li>Built an inventory management app with React and GraphQL that reduced paper-based processes by 90%.</li></ul>
+                  <div class="tags"><span class="tag">React</span><span class="tag">GraphQL</span><span class="tag">CI/CD</span></div>
+              </div></div></div>
+            </li>
+            <li>
+              <button class="job-head" aria-expanded="false" aria-controls="job4">
+                <span><span class="job-title">Software Engineer</span><span class="job-org">A2SV (Africa to Silicon Valley)</span><span class="job-impact">Led a team of four engineers building an internal process management app</span></span>
+                <span class="job-when">Aug 2022 – Mar 2023</span>
+                <span class="job-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="job-body" id="job4"><div><div class="job-inner">
+                  <p>Led four engineers building an internal process management application with React, Next.js, and GraphQL.</p>
+                  <ul><li>Defined user requirements and guided implementation, code reviews, and testing.</li></ul>
+                  <div class="tags"><span class="tag">Next.js</span><span class="tag">GraphQL</span><span class="tag">team lead</span></div>
+              </div></div></div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- ===================== Education ===================== -->
+        <section id="education">
+          <h2>Education</h2>
+          <div class="rows">
+            <div class="row"><div class="k">Expected Jan 2027</div><div><b>MS, Artificial Intelligence</b>, Boston University · GPA 4.0
+              <span class="sub">Machine Learning, Natural Language Processing, Image &amp; Video Computing, Agentic AI, Deep Visual Generative Models</span></div></div>
+            <div class="row"><div class="k">2017 – 2022</div><div><b>BS, Software Engineering</b>, Addis Ababa University · GPA 3.78
+              <span class="sub">Very Great Distinction · Top Female Software Engineering Graduate</span>
+              <span class="sub">Thesis: Augmented Indoor Navigation, an AR app that guides people through shopping malls</span>
+              <span class="sub">Data Structures &amp; Algorithms, Operating Systems, Distributed Systems Programming, OOP</span></div></div>
+          </div>
+        </section>
+
+        <!-- ===================== Publications ===================== -->
+        <section id="publications">
+          <h2>Publications</h2>
+          <div class="rows">
+            <div class="row"><div class="k">ICDL 2026</div><div><!-- TODO: wrap the title in <a href="PAPER" target="_blank" rel="noopener"> once the paper is online --><b>Making Sense of Touch from the Child's View for Contrastive Learning</b>
+              <span class="sub">IEEE International Conference on Development and Learning (ICDL), 2026 · Coauthor · paper link coming soon</span></div></div>
+          </div>
+        </section>
+
+        <!-- ===================== Skills ===================== -->
+        <section id="skills">
+          <h2>Skills</h2>
+          <div class="rows">
+            <div class="row"><div class="k">AI &amp; data</div><div class="chips"><span>PyTorch</span><span>pandas</span><span>NumPy</span><span>scikit-learn</span></div></div>
+            <div class="row"><div class="k">Languages</div><div class="chips"><span>Python</span><span>Java</span><span>C++</span><span>TypeScript</span><span>SQL</span></div></div>
+            <div class="row"><div class="k">Web, databases &amp; APIs</div><div class="chips"><span>React</span><span>Next.js</span><span>HTML</span><span>CSS</span><span>PostgreSQL</span><span>MongoDB</span><span>GraphQL</span><span>REST</span></div></div>
+            <div class="row"><div class="k">Tools</div><div class="chips"><span>Git</span><span>Linux</span><span>CI/CD</span><span>Jira</span><span>Figma</span><span>Claude Code</span><span>Codex</span></div></div>
+          </div>
+        </section>
+
+        <!-- ===================== Leadership ===================== -->
+        <section id="leadership">
+          <h2>Leadership &amp; community</h2>
+          <ol class="jobs jobs-static">
+            <li><div class="job-head">
+              <span class="org-logo"><img src="assets/logos/addiscoder.png" alt="" width="56" height="56" loading="lazy"></span>
+              <span><span class="job-title">Teaching Assistant</span><span class="job-org">AddisCoder</span><span class="job-impact">Led lab sessions and lectured on intro Python and algorithms for 25 students</span></span>
+              <span class="job-when">Jul – Aug 2024</span>
+            </div></li>
+            <li><div class="job-head">
+              <span class="org-logo"><img src="assets/logos/a2sv.png" alt="" width="56" height="56" loading="lazy"></span>
+              <span><span class="job-title">Mentor &amp; Teaching Assistant</span><span class="job-org">A2SV (Africa to Silicon Valley)</span><span class="job-impact">Taught data structures and algorithms to 100+ students, ran lab sessions, and mentored two students one-on-one</span></span>
+              <span class="job-when">Dec 2020 – Jul 2022</span>
+            </div></li>
+            <li><div class="job-head">
+              <span class="org-logo"><img src="assets/logos/hello-addis.png" alt="" width="56" height="56" loading="lazy"></span>
+              <span><span class="job-title">Co-organizer &amp; Teacher</span><span class="job-org">Hello Addis</span><span class="job-impact">Taught intro to web programming to 40+ students and coordinated logistics with the host institute</span></span>
+              <span class="job-when">Jun – Aug 2019</span>
+            </div></li>
+          </ol>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 Hanna Samuel Tadesse</span>
+    <a href="mailto:hanna17st@gmail.com" data-goatcounter-click="click-email">hanna17st@gmail.com</a>
+  </footer>
+</main>
+
+<div id="cursor" aria-hidden="true"><div class="ring"></div></div>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- Denoising greeting ---------------------------------------------------
+  // Each particle follows x_t = sqrt(ᾱ_t)·x0 + sqrt(1−ᾱ_t)·ε (the DDPM forward process),
+  // run backwards from pure noise (t=T) to the clean glyphs (t=0). Plays once on load.
+  const canvas = document.getElementById('field');
+  const ctx = canvas.getContext('2d');
+  const DURATION = 1800, STEPS = 50;
+  const FONT = s => `800 ${s}px "Syne"`;
+  let P = [], W = 0, H = 0, cx = 0, cy = 0, abar = 1, raf = 0;
+  let mouse = null, springing = false;
+
+  function gauss() { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  const cosineAbar = s => Math.cos((s + 0.008) / 1.008 * Math.PI / 2) ** 2;  // s in [0,1], 0 = clean
+
+  // One line if it can be set large enough, otherwise two.
+  function layout(o) {
+    const fit = lines => { o.font = FONT(100); const w = Math.max(...lines.map(l => o.measureText(l).width)); return Math.min(150, 100 * (W * 0.98) / w); };
+    const one = ["Hi, I'm Hanna"], two = ["Hi, I'm", 'Hanna'];
+    const s1 = fit(one);
+    return s1 >= 84 ? { lines: one, size: s1 } : { lines: two, size: fit(two) };
+  }
+
+  function build() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = canvas.clientWidth;
+    const off = document.createElement('canvas'), o = off.getContext('2d');
+    const { lines, size } = layout(o);
+    const lh = size;
+    // The canvas bleeds above and below the text (negative margins) so the noise has room to spread.
+    const bleed = Math.round(size * 0.7);
+    H = Math.ceil(lines.length * lh + size * 0.3) + 2 * bleed;
+    canvas.style.height = H + 'px';
+    canvas.style.margin = `-${bleed}px 0`;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx = W / 2; cy = H / 2;
+
+    off.width = W; off.height = H;
+    o.font = FONT(size); o.textAlign = 'left'; o.textBaseline = 'middle'; o.fillStyle = '#000';
+    const top = H / 2 - (lines.length - 1) * lh / 2;
+    lines.forEach((l, i) => o.fillText(l, 0, top + i * lh));
+
+    const data = o.getImageData(0, 0, W, H).data;
+    const step = Math.max(3, Math.round(size / 26));
+    P = [];
+    for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) {
+      if (data[(y * W + x) * 4 + 3] > 140) {
+        P.push({ x0: x - cx, y0: y - cy, ex: 0, ey: 0, ox: 0, oy: 0, s: step * 0.55, a: false,
+                 nx: gauss(), ny: gauss(), ph: Math.random() * Math.PI * 2 });
+      }
+    }
+  }
+
+  function draw() {
+    const cs = getComputedStyle(document.documentElement);
+    const ink = cs.getPropertyValue('--text').trim(), acc = cs.getPropertyValue('--accent').trim();
+    ctx.clearRect(0, 0, W, H);
+    const sa = Math.sqrt(abar), sn = Math.sqrt(1 - abar);
+    for (const p of P) {
+      ctx.fillStyle = p.a ? acc : ink;
+      // fade dots a little as they get scattered, so the noisy region reads as "diffused"
+      const scatter = Math.min(1, Math.hypot(p.ox, p.oy) / 80);
+      ctx.globalAlpha = (0.35 + 0.65 * abar) * (1 - 0.45 * scatter);
+      ctx.fillRect(cx + sa * p.x0 + sn * p.ex + p.ox, cy + sa * p.y0 + sn * p.ey + p.oy, p.s, p.s);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function sample() {
+    cancelAnimationFrame(raf);
+    P.forEach(p => { p.ex = gauss() * W * 0.3; p.ey = gauss() * H * 0.3; p.ox = p.oy = 0; });
+    if (reduce) { abar = 1; draw(); document.body.classList.add('hl-on'); return; }
+    const start = performance.now();
+    const tick = now => {
+      const k = Math.min(1, (now - start) / DURATION);
+      const s = 1 - Math.floor(k * STEPS) / STEPS;  // discrete sampler steps, T → 0
+      abar = k < 1 ? cosineAbar(s) : 1;
+      draw();
+      if (k < 1) raf = requestAnimationFrame(tick);
+      else document.body.classList.add('hl-on');
+    };
+    raf = requestAnimationFrame(tick);
+  }
+
+  // Gentle cursor perturbation once sampling is done; loop stops when everything settles.
+  // Hovering re-noises the glyphs locally: near the cursor each dot is pulled toward its own
+  // Gaussian noise offset (like running the forward process), with a shimmer while you linger.
+  function perturb(now = performance.now()) {
+    let moving = false;
+    const R = 160, AMP = 70, PUSH = 26;
+    for (const p of P) {
+      let tx = 0, ty = 0;
+      if (mouse) {
+        const dx = cx + p.x0 - mouse.x, dy = cy + p.y0 - mouse.y, d = Math.hypot(dx, dy);
+        if (d < R && d > 0.01) {
+          const u = 1 - d / R, f = u * u * (3 - 2 * u);  // smoothstep falloff
+          const j = Math.sin(now * 0.004 + p.ph) * 6;
+          tx = (dx / d * PUSH + p.nx * AMP + j) * f;
+          ty = (dy / d * PUSH + p.ny * AMP + j) * f;
+        }
+      }
+      p.ox += (tx - p.ox) * 0.12; p.oy += (ty - p.oy) * 0.12;
+      if (Math.abs(p.ox) > 0.05 || Math.abs(p.oy) > 0.05 || tx || ty) moving = true;
+    }
+    draw();
+    springing = moving;
+    if (moving) raf = requestAnimationFrame(perturb);
+  }
+  function kick() { if (!reduce && abar === 1 && !springing) { springing = true; raf = requestAnimationFrame(perturb); } }
+  canvas.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = canvas.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; kick(); });
+  canvas.addEventListener('pointerleave', () => { mouse = null; kick(); });
+
+  // Rebuild only when the width actually changes (mobile URL bars fire resize on scroll).
+  let rt;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => {
+    if (canvas.clientWidth === W) return;
+    cancelAnimationFrame(raf); springing = false; build(); abar = 1; draw();
+    document.body.classList.add('hl-on');
+  }, 150); });
+
+  document.fonts.load(FONT(100)).catch(() => {}).finally(() => { build(); sample(); });
+  // Safety net: never leave the highlights undrawn (e.g. if fonts are slow to load).
+  setTimeout(() => document.body.classList.add('hl-on'), 4000);
+
+  // ---- Tabs: Projects / About me ----------------------------------------------
+  (function () {
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    function select(tab, fromUser) {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (!fromUser) return;
+      history.replaceState(null, '', tab.id === 'tab-about' ? '#about' : '#projects');
+      // Clicking a tab always glides past the landing section to the start of that section.
+      const panel = document.getElementById(tab.getAttribute('aria-controls'));
+      panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    }
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t, true));
+      t.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        next.focus(); select(next, true);
+      });
+    });
+    if (location.hash === '#about') select(tabs[1], false);
+  })();
+
+  // ---- Project groups: show counts, hide a group that has no projects ----------
+  document.querySelectorAll('.project-group').forEach(g => {
+    const n = g.querySelectorAll('.project').length;
+    g.hidden = n === 0;
+    g.querySelector('.count').textContent = n || '';
+  });
+
+  // ---- Work rows: click to open/close ---------------------------------------
+  document.querySelectorAll('.job-head').forEach(btn => btn.addEventListener('click', () => {
+    const open = btn.closest('li').classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  }));
+
+  // ---- About me rail: marker snaps to the section in view; labels jump to sections ----
+  (function () {
+    const toc = document.querySelector('.toc');
+    if (!toc) return;
+    const panel = document.getElementById('panel-about');
+    const links = [...toc.querySelectorAll('a')];
+    const marker = toc.querySelector('.toc-marker');
+    const sections = links.map(a => document.getElementById(a.getAttribute('href').slice(1)));
+    let current = -1, lockUntil = 0;
+
+    function setActive(i) {
+      if (i === current) return;
+      current = i;
+      links.forEach((a, k) => a.setAttribute('aria-current', k === i));
+      const a = links[i];
+      marker.style.height = a.offsetHeight + 'px';
+      marker.style.transform = `translateY(${a.offsetTop}px)`;
+    }
+    function onScroll() {
+      if (panel.hidden || performance.now() < lockUntil) return;
+      const line = innerHeight * 0.35;  // a section is "current" once its top passes 35% of the screen
+      let i = 0;
+      sections.forEach((sec, k) => { if (sec.getBoundingClientRect().top <= line) i = k; });
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) i = sections.length - 1;
+      setActive(i);
+    }
+    links.forEach((a, k) => a.addEventListener('click', e => {
+      e.preventDefault();
+      setActive(k);                                  // snap the marker right away
+      lockUntil = performance.now() + (reduce ? 0 : 900);  // don't let the smooth scroll drag it back
+      sections[k].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    }));
+    const refresh = () => { current = -1; onScroll(); };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', refresh);
+    document.getElementById('tab-about').addEventListener('click', () => requestAnimationFrame(refresh));
+    refresh();
+  })();
+
+  // ---- Circle cursor: grows over anything clickable (mouse/trackpad only) ----
+  (function () {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const el = document.getElementById('cursor');
+    const CLICKABLE = 'a, button, summary, label, [role="button"], [data-cursor]';
+    let x = -100, y = -100, px = x, py = y, running = false, seen = false;
+
+    function frame() {
+      const k = reduce ? 1 : 0.35;
+      px += (x - px) * k; py += (y - py) * k;
+      el.style.transform = `translate(${px}px, ${py}px)`;
+      running = Math.abs(x - px) > 0.1 || Math.abs(y - py) > 0.1;
+      if (running) requestAnimationFrame(frame);
+    }
+    addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      x = e.clientX; y = e.clientY;
+      if (!seen) { seen = true; px = x; py = y; document.documentElement.classList.add('has-cursor'); }
+      el.classList.add('on');
+      el.classList.toggle('big', !!e.target.closest(CLICKABLE));
+      if (!running) { running = true; requestAnimationFrame(frame); }
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => el.classList.remove('on'));
+    addEventListener('pointerdown', () => el.classList.add('down'));
+    addEventListener('pointerup', () => el.classList.remove('down'));
+  })();
+</script>
+</body>
+</html>

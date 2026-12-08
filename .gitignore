@@ -1,0 +1,16 @@
+# Local tooling and design drafts (not part of the site)
+.claude/
+prototypes/
+
+# Unused image drafts
+assets/projects/ar-navigation.svg
+assets/projects/bpl-rag.svg
+assets/projects/craft.webp
+assets/projects/frank.jpg
+assets/projects/frank.png
+assets/projects/placeholder-agent.svg
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
